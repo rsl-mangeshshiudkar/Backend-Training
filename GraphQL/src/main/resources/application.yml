@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/linkedin_db
+    username: root
+    password: Root@123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  graphql:
+    graphiql:
+      enabled: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+      key-prefix: "graphql::"
+
+jwt:
+  secret: ${JWT_SECRET:Dhq4YZlyt3UOVqBdxFun82cgOqF6qvAWtuK3hMjTxUk=}
+  expiration: 3600000
