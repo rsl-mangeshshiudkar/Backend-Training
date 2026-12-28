@@ -2,7 +2,7 @@ package com.example.GraphQL.Service;
 
 import com.example.GraphQL.Repository.LikeRepository;
 import com.example.GraphQL.Repository.PostRepository;
-import com.example.GraphQL.Repository.UserRepository;
+import com.example.GraphQL.Security.CurrentUserService;
 import com.example.GraphQL.model.Post;
 import com.example.GraphQL.model.PostLike;
 import com.example.GraphQL.model.User;
@@ -20,18 +20,18 @@ public class LikeService {
 
     private final LikeRepository likeRepository;
     private final PostRepository postRepository;
-    private final UserRepository userRepository;
+    private final CurrentUserService currentUserService;
 
     @Transactional
     @CacheEvict(cacheNames = {"likeCounts", "postLikes"}, key = "#postId")
-    public String likePost(Long userId, Long postId) {
+    public String likePost(Long postId) {
+
+        User user = currentUserService.getCurrentUser();
 
         if (likeRepository.existsByUserIdAndPostId(
-                userId, postId)) {
+                user.getId(), postId)) {
             return "Already liked";
         }
-
-        User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
 
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
 
@@ -46,9 +46,11 @@ public class LikeService {
 
     @Transactional
     @CacheEvict(cacheNames = {"likeCounts", "postLikes"}, key = "#postId")
-    public String unlikePost(Long userId, Long postId) {
+    public String unlikePost(Long postId) {
 
-        likeRepository.deleteByUserIdAndPostId(userId, postId);
+        User user = currentUserService.getCurrentUser();
+
+        likeRepository.deleteByUserIdAndPostId(user.getId(), postId);
         return "Post unliked successfully";
     }
 

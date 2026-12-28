@@ -4,6 +4,8 @@ import com.example.GraphQL.Service.LikeService;
 import com.example.GraphQL.Service.PostService;
 import com.example.GraphQL.model.Post;
 import com.example.GraphQL.model.PostLike;
+import com.example.GraphQL.model.User;
+import com.example.GraphQL.Repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
@@ -20,6 +22,7 @@ public class PostController {
 
     private final PostService postService;
     private final LikeService likeService;
+    private final UserRepository userRepository;
 
     @QueryMapping
     @PreAuthorize("isAuthenticated()")
@@ -35,8 +38,8 @@ public class PostController {
 
     @MutationMapping
     @PreAuthorize("isAuthenticated()")
-    public Post createPost(@Argument String content, @Argument Long authorId) {
-        return postService.createPost(content, authorId);
+    public Post createPost(@Argument String content) {
+        return postService.createPost(content);
     }
 
     @SchemaMapping(typeName = "Post")
@@ -47,5 +50,11 @@ public class PostController {
     @SchemaMapping(typeName = "Post")
     public int likeCount(Post post) {
         return (int) likeService.getLikeCount(post.getId());
+    }
+
+    @QueryMapping
+    @PreAuthorize("isAuthenticated()")
+    public User getUser(@Argument Long id) {
+        return userRepository.findById(id).orElse(null);
     }
 }

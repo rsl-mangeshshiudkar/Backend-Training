@@ -31,7 +31,7 @@ public class PostService {
     }
 
     @CacheEvict(cacheNames = "allPosts", key = "'all'")
-    public Post createPost(String content, Long authorId) {
+    public Post createPost(String content) {
 
         User author = currentUserService.getCurrentUser();
 

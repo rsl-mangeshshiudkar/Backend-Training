@@ -19,14 +19,14 @@ public class LikeController {
 
     @MutationMapping
     @PreAuthorize("isAuthenticated()")
-    public String likePost(@Argument Long userId, @Argument Long postId) {
-        return likeService.likePost(userId, postId);
+    public String likePost(@Argument Long postId) {
+        return likeService.likePost(postId);
     }
 
     @MutationMapping
     @PreAuthorize("isAuthenticated()")
-    public String unlikePost(@Argument Long userId, @Argument Long postId) {
-        return likeService.unlikePost(userId, postId);
+    public String unlikePost(@Argument Long postId) {
+        return likeService.unlikePost(postId);
     }
 
     @SchemaMapping(typeName = "PostLike")

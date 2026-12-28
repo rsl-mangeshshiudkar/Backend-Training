@@ -25,7 +25,7 @@ spring:
     type: redis
     redis:
       time-to-live: 10m
-      key-prefix: graphql::
+      key-prefix: "graphql::"
 
 jwt:
   secret: ${JWT_SECRET:Dhq4YZlyt3UOVqBdxFun82cgOqF6qvAWtuK3hMjTxUk=}
