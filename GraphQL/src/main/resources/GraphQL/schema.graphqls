@@ -1,0 +1,38 @@
+type User {
+    id: ID!
+    name: String!
+    email: String!
+}
+
+type Post {
+    id: ID!
+    content: String!
+    author: User!
+    likes: [PostLike!]!
+    likeCount: Int!
+}
+
+type PostLike {
+    id: ID!
+    user: User!
+    post: Post!
+}
+
+type AuthResponse {
+    token: String!
+    email: String!
+}
+
+type Query {
+    getPost(id: ID!): Post
+    getAllPosts: [Post!]!
+    getUser(id: ID!): User
+}
+
+type Mutation {
+    register(email: String!, password: String!): String
+    login(email: String!, password: String!): AuthResponse
+    createPost(content: String!): Post
+    likePost(postId: ID!): String
+    unlikePost(postId: ID!): String
+}
